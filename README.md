@@ -8,7 +8,7 @@ MVP de classificação supervisionada multiclasse. A aplicação recebe 13 medi�
 |---|---|
 | [notebook/relatorio_wine.ipynb](notebook/relatorio_wine.ipynb) | Treinamento, validação cruzada, gráficos, avaliação e exportação |
 | [wine_app/](wine_app/) | Aplicação Flask, interface HTML/CSS/JavaScript, Swagger UI, Dockerfile, modelo e testes |
-| [video/demonstracao.mp4](video/demonstracao.mp4) | Demonstração da previsão pela interface |
+| [https://www.youtube.com/watch?v=IPSSl-4e_sg | Demonstração da previsão pela interface |
 
 ## Modelo
 
