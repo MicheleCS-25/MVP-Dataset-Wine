@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Classificar{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='formulario.js') }}"></script>
+{% endblock %}
+{% block conteudo %}
+<header>
+  <h1>Classificar amostra</h1>
+  <p>Informe os 13 valores químicos nas escalas originais do dataset Wine.</p>
+</header>
+<form id="amostra" data-endpoint="{{ url_for('predicao') }}">
+  <div class="campos">
+    {% for nome, rotulo, exemplo in campos %}
+      <label>{{ rotulo }}
+        <input name="{{ nome }}" type="number" step="any" inputmode="decimal" data-exemplo="{{ exemplo }}" required>
+      </label>
+    {% endfor %}
+  </div>
+  <div class="acoes">
+    <button type="submit">Prever classe</button>
+    <button class="secundario" type="button" id="exemplo">Preencher exemplo</button>
+    <button class="secundario" type="reset">Limpar</button>
+  </div>
+</form>
+<p id="resultado" role="status" aria-live="polite"></p>
+{% endblock %}

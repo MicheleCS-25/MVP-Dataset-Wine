@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Início{% endblock %}
+{% block conteudo %}
+<header>
+  <h1>Classificação de vinhos</h1>
+  <p>Identifique a classe da cultivar de uma amostra a partir de 13 medições químicas.</p>
+</header>
+<div class="acoes">
+  <a class="botao" href="{{ url_for('classificar') }}">Classificar amostra</a>
+  <a href="{{ url_for('sobre_modelo') }}">Ver resultados do modelo</a>
+</div>
+{% endblock %}

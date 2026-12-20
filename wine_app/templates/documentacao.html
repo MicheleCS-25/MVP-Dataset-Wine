@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}API{% endblock %}
+{% block scripts %}
+<link rel="stylesheet" href="{{ url_for('static', filename='swagger/swagger-ui.css') }}">
+<script defer src="{{ url_for('static', filename='swagger/swagger-ui-bundle.js') }}"></script>
+<script defer src="{{ url_for('static', filename='documentacao.js') }}"></script>
+{% endblock %}
+{% block conteudo %}
+<header>
+  <h1>Documentação da API</h1>
+  <p>Consulte os atributos esperados e execute uma previsão de exemplo pelo Swagger UI.</p>
+</header>
+<div id="swagger-ui" data-especificacao="{{ url_for('especificacao_api') }}"></div>
+{% endblock %}

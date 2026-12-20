@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{% endblock %} · Wine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  <nav aria-label="Navegação principal">
+    <a class="marca" href="{{ url_for('inicio') }}">Wine</a>
+    {% for endpoint, rotulo in [('inicio', 'Início'), ('classificar', 'Classificar'), ('sobre_modelo', 'Modelo'), ('documentacao', 'API')] %}
+      <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ rotulo }}</a>
+    {% endfor %}
+  </nav>
+  <main>{% block conteudo %}{% endblock %}</main>
+</body>
+</html>

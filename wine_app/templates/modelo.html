@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Modelo{% endblock %}
+{% block conteudo %}
+<header>
+  <h1>Resultados do modelo</h1>
+  <p>O SVM com kernel RBF e normalização min-max obteve o maior F1 macro na validação cruzada estratificada de cinco dobras.</p>
+</header>
+<div class="tabela">
+  <table>
+    <caption>Métricas registradas no notebook Wine</caption>
+    <thead><tr>
+      <th scope="col">Modelo</th>
+      <th scope="col">F1 macro na validação</th>
+      <th scope="col">Acurácia no teste</th>
+      <th scope="col">F1 macro no teste</th>
+    </tr></thead>
+    <tbody>
+      {% for nome, validacao, acuracia, f1_teste in resultados %}
+        <tr><th scope="row">{{ nome }}</th><td>{{ validacao }}</td><td>{{ acuracia }}</td><td>{{ f1_teste }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p>O SVM e o KNN acertaram as 36 amostras do conjunto de teste. A seleção do SVM foi definida pelo desempenho na validação cruzada.</p>
+<a class="botao" href="{{ url_for('classificar') }}">Experimentar o classificador</a>
+{% endblock %}

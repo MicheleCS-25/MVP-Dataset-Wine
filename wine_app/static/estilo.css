@@ -1,0 +1,86 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #281c24;
+  background: #f7f0eb;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2rem 1rem; }
+
+main {
+  max-width: 62rem;
+  margin: auto;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  background: #fffdfa;
+  border: 1px solid #e6d6d4;
+  border-radius: 1rem;
+}
+
+header { border-bottom: 1px solid #e6d6d4; margin-bottom: 1.5rem; }
+h1 { margin: 0; color: #6b2043; font: bold clamp(2rem, 6vw, 3.25rem) Georgia, serif; }
+p { line-height: 1.55; }
+header p { max-width: 45rem; }
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+label { display: grid; align-content: end; gap: .35rem; font-weight: 600; }
+
+input {
+  width: 100%;
+  border: 1px solid #a68e96;
+  border-radius: .4rem;
+  background: white;
+  padding: .6rem;
+  font: inherit;
+}
+
+button {
+  background: #6b2043;
+  color: white;
+  border: 0;
+  border-radius: .4rem;
+  padding: .75rem 1.25rem;
+  margin-top: 1.5rem;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .7; cursor: wait; }
+:focus-visible { outline: 3px solid #9a3e65; outline-offset: 3px; }
+#resultado { font-weight: 700; color: #6b2043; margin-bottom: 0; }
+
+nav {
+  max-width: 62rem;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+}
+a { color: #6b2043; text-underline-offset: .2em; }
+nav a { padding: .35rem; }
+.marca { font: bold 1.5rem Georgia, serif; text-decoration: none; margin-right: auto; }
+nav a[aria-current="page"] { font-weight: 700; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
+.acoes button { margin: 0; }
+.botao {
+  display: inline-block;
+  background: #6b2043;
+  color: white;
+  padding: .75rem 1.25rem;
+  border-radius: .4rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.secundario { background: #f2e7ec; color: #6b2043; }
+.tabela { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; font-weight: 700; margin-bottom: .6rem; }
+th, td { padding: .65rem; border-bottom: 1px solid #e6d6d4; text-align: left; }
+thead { background: #f2e7ec; }
